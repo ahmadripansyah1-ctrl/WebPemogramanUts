@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Checkout - Toko Buku</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <style>
+      body {
+        background-color: #f8f9fa;
+        font-family: 'Arial', sans-serif;
+      }
+
+      nav {
+        background-color: #ffffff;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .navbar-brand {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #2575fc;
+      }
+
+      .logoutBtn {
+        font-size: 1rem;
+        background-color: #ff5f5f;
+        border: none;
+        color: white;
+        border-radius: 30px;
+        padding: 8px 16px;
+        transition: background-color 0.3s;
+      }
+
+      .logoutBtn:hover {
+        background-color: #e44e4e;
+      }
+
+      .card {
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .card-header {
+        background-color: #2575fc;
+        color: white;
+        padding: 15px;
+        font-size: 1.25rem;
+        border-radius: 15px 15px 0 0;
+      }
+
+      .form-label {
+        font-weight: 600;
+        color: #444;
+      }
+
+      .form-control {
+        border-radius: 10px;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        border: 1px solid #ddd;
+        padding: 12px;
+        font-size: 1rem;
+      }
+
+      .form-control:focus {
+        border-color: #2575fc;
+        box-shadow: 0 0 5px rgba(37, 117, 252, 0.3);
+      }
+
+      .form-select {
+        border-radius: 10px;
+        padding: 10px;
+      }
+
+      .btn-primary, .btn-outline-primary {
+        background-color: #2575fc;
+        border-color: #2575fc;
+        font-weight: 600;
+        border-radius: 10px;
+        padding: 10px 20px;
+        transition: background-color 0.3s, transform 0.3s;
+      }
+
+      .btn-primary:hover, .btn-outline-primary:hover {
+        background-color: #6a11cb;
+        transform: scale(1.05);
+      }
+
+      .btn-outline-primary {
+        color: #2575fc;
+        border: 2px solid #2575fc;
+      }
+
+      .btn-outline-primary:hover {
+        background-color: #2575fc;
+        color: white;
+      }
+
+      .card-body {
+        padding: 20px;
+      }
+
+      .mt-3 {
+        margin-top: 1.5rem;
+      }
+
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .cart-item button {
+        font-size: 0.875rem;
+      }
+
+      .total-amount {
+        font-weight: bold;
+        font-size: 1.25rem;
+        color: #2575fc;
+      }
+
+      .cart-footer {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 20px;
+        font-size: 1.1rem;
+      }
+
+      .cart-footer strong {
+        color: #444;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand" href="dashboard.html"><img src="assets/logo.png" width="36" class="me-2" />Toko Buku</a>
+        <div class="ms-auto">
+          <button class="btn logoutBtn">Logout</button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-4">
+      <h4 class="mb-4 text-center">Form Pemesanan Buku</h4>
+      <div class="row">
+        <div class="col-md-7">
+          <div class="card p-3 shadow-sm">
+            <div class="card-header">
+              <h6>Data Pemesan</h6>
+            </div>
+            <form id="orderForm">
+              <div class="mb-3">
+                <label class="form-label">Nama</label>
+                <input type="text" id="custName" class="form-control" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" id="custEmail" class="form-control" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Alamat</label>
+                <input type="text" id="custAddress" class="form-control" required />
+              </div>
+
+              <h6 class="mt-3">Pilih Buku</h6>
+              <div class="mb-3 d-flex">
+                <select id="bookSelect" class="form-select me-2">
+                  <option value="">-- Pilih buku --</option>
+                </select>
+                <button type="button" class="btn btn-outline-primary" id="addToCartBtn">Tambah</button>
+              </div>
+
+              <div class="mt-3">
+                <button type="button" class="btn btn-primary" id="placeOrderBtn">Place Order</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-md-5">
+          <div class="card p-3 shadow-sm">
+            <div class="card-header">
+              <h6>Keranjang Belanja</h6>
+            </div>
+            <div id="cartList" class="card-body">
+              <!-- Cart items will be dynamically added here -->
+            </div>
+            <div class="cart-footer">
+              <strong>Total</strong>
+              <span id="cartTotal" class="total-amount">Rp 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
